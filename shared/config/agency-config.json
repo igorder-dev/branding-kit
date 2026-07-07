@@ -1,0 +1,39 @@
+{
+  "concurrency": {
+    "max_child_agents": 3,
+    "max_concurrent_imagegen": 2
+  },
+  "counts": {
+    "strategy_territories": 3,
+    "directions": 3,
+    "name_candidates_per_territory": 5,
+    "moodboard_images_per_direction": 3,
+    "kit_options_default": 2,
+    "kit_options_deep": 3,
+    "logo_concepts_per_option": 3
+  },
+  "critique": {
+    "pass_threshold": 4.0,
+    "max_auto_revision_cycles": 2,
+    "content_weights": {"brief_fidelity": 0.25, "distinctiveness": 0.25, "coherence": 0.20, "craft": 0.15, "evidence_integrity": 0.15},
+    "visual_weights": {"direction_fidelity": 0.25, "craft_technical": 0.25, "distinctiveness": 0.20, "set_coherence": 0.15, "spec_integrity": 0.15}
+  },
+  "research": {
+    "min_sources": 8,
+    "preferred_max_source_age_months": 12
+  },
+  "refinement": {
+    "scope_drift_warning_after_round": 4
+  },
+  "pdf": {
+    "template": "shared/templates/brand-book.html.j2",
+    "builder": "shared/scripts/build_pdf.py",
+    "page_size": "A4 landscape",
+    "max_proof_fix_cycles": 3,
+    "proof_dpi": 80
+  },
+  "dispatch": {
+    "command_template": "npx --yes @openai/codex exec -C {PROJECT_ROOT} --sandbox workspace-write -c approval_policy=never \"{PROMPT}\"",
+    "retry_per_agent": 1
+  }
+}
